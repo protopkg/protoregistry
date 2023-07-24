@@ -100,18 +100,18 @@ def proto_repositories():
         ],
     )
 
-    # Commit: f7969e56f12bc9270e39e3099eeae514157ebddd
-    # Date: 2023-07-23 21:57:15 +0000 UTC
-    # URL: https://github.com/stackb/apis/commit/f7969e56f12bc9270e39e3099eeae514157ebddd
+    # Commit: c19ca3a81cd440dcaf9c24db5f05656af818a4b9
+    # Date: 2023-07-24 02:58:04 +0000 UTC
+    # URL: https://github.com/stackb/apis/commit/c19ca3a81cd440dcaf9c24db5f05656af818a4b9
     #
-    # Update generated files (#21)
-    # Size: 52234 (52 kB)
+    # Refactor Lang
+    # Size: 55016 (55 kB)
     github_proto_repository(
         name = "stackbuildapis",
         owner = "stackb",
         repo = "apis",
-        commit = "f7969e56f12bc9270e39e3099eeae514157ebddd",
-        sha256 = "7e2724b75de59cf3afd793aed52a967683e56ede5dfa81722b3728fa682d9ba9",
+        commit = "c19ca3a81cd440dcaf9c24db5f05656af818a4b9",
+        sha256 = "99b7b8aaf06bfca89731abe700b42529c0645f2e8628d1b96f268f44424117b6",
         cfgs = ["//:rules_proto_config.yaml"],
         reresolve_known_proto_imports = True,
         imports = [

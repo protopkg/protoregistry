@@ -254,8 +254,8 @@ def go_repositories():
         name = "com_github_stackb_apis",
         build_file_proto_mode = "disable_global",
         importpath = "github.com/stackb/apis",
-        sum = "h1:QpYOHStrxeAvIkNSnIewqyXQt0Hwd9fBjHyjvSUlTSI=",
-        version = "v0.0.0-20230723215715-f7969e56f12b",
+        sum = "h1:8F2rv09r9qQ3O/HuXY4bqPa+QbB7HJvn6b8ES4ryRcs=",
+        version = "v0.0.0-20230724025804-c19ca3a81cd4",
     )
     go_repository(
         name = "com_github_stackb_protoreflecthash",
