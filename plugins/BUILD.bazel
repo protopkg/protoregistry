@@ -1,0 +1,33 @@
+load("//rules:protopkg_plugin.bzl", "protopkg_plugin")
+
+protopkg_plugin(
+    name = "protoc-gen-go",
+    # commit_url = "https://github.com/golang/protobuf/commit/1b794fe86dd6a0c7c52ae69b5c9cb0aeedc52afa",
+    language = "go",
+    registry = "us.gcr.io/bzlio-260121",
+    repository = {
+        "name": "protobuf",
+        "commit": "1b794fe86dd6a0c7c52ae69b5c9cb0aeedc52afa",
+        "host": "github.com",
+        "owner": "golang",
+        "prefix": "",
+        "sha256": "0b55e170c5f0f9bc1f963ac6deaec01ea438e77fca91a829f904a3bd2754564b",
+    },
+    # release_url = "https://github.com/golang/protobuf/releases/tag/v1.4.0",
+    tool = "@org_golang_google_protobuf//cmd/protoc-gen-go",
+)
+
+protopkg_plugin(
+    name = "protoc-gen-grpc-cpp",
+    language = "go",
+    registry = "us.gcr.io/bzlio-260121",
+    repository = {
+        "name": "grpc",
+        "commit": "79d2b40819262763714bcdb03b9c9f0966a2bdd0",
+        "host": "github.com",
+        "owner": "grpc",
+        "prefix": "",
+        "sha256": "79e3ff93f7fa3c8433e2165f2550fa14889fce147c15d9828531cbfc7ad11e01",
+    },
+    tool = "@com_github_grpc_grpc//src/compiler:grpc_cpp_plugin",
+)

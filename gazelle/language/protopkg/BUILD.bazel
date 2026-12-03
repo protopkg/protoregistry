@@ -14,7 +14,7 @@ go_library(
         "protopkg_package.go",
         "resolver.go",
     ],
-    importpath = "github.com/protopkg/apis/gazelle/language/protopkg",
+    importpath = "github.com/protopkg/protoregistry/gazelle/language/protopkg",
     visibility = ["//visibility:public"],
     deps = [
         "@bazel_gazelle//config:go_default_library",

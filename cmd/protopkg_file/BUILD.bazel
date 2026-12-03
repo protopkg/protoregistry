@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
 go_library(
     name = "protopkg_file_lib",
     srcs = ["main.go"],
-    importpath = "github.com/protopkg/apis/cmd/protopkg_file",
+    importpath = "github.com/protopkg/protoregistry/cmd/protopkg_file",
     visibility = ["//visibility:private"],
     deps = [
         "@com_github_google_go_github//github",

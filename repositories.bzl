@@ -17,6 +17,7 @@ def repositories():
     protobuf_core_deps()
     build_stack_grpc_starlark()
     io_bazel_rules_docker()
+    hermetic_cc_toolchain()
 
 def protobuf_core_deps():
     bazel_skylib()  # via com_google_protobuf
@@ -188,4 +189,25 @@ def io_bazel_rules_docker():
         sha256 = "c27b53d53a5704fb676078843f1a674ff196ab4fb9d7f6b74cf7748b47c9374f",
         strip_prefix = "rules_docker-8e70c6bcb584a15a8fd061ea489b933c0ff344ca",
         urls = ["https://github.com/bazelbuild/rules_docker/archive/8e70c6bcb584a15a8fd061ea489b933c0ff344ca.tar.gz"],
+    )
+
+def hermetic_cc_toolchain():
+    # Commit: a9d87b21a5dddd691336c6c0004fa5dcfe5b9b48
+    # Date: 2023-06-05 07:01:43 +0000 UTC
+    # URL: https://github.com/uber/hermetic_cc_toolchain/commit/a9d87b21a5dddd691336c6c0004fa5dcfe5b9b48
+    #
+    # UBSAN: strip paths
+    #
+    # When a sanitizer (say, UBSAN via `-fsanitize=undefined`) is turned on, `zig cc` will include absolute paths to some header files, making the artifacts non-reproducible.
+    #
+    # This commit strips dirnames from such header files.
+    #
+    # Signed-off-by: Motiejus Jakštys <motiejus@uber.com>
+    # Size: 45271 (45 kB)
+    _maybe(
+        http_archive,
+        name = "hermetic_cc_toolchain",
+        sha256 = "92f42183aaaa4c05610f4a6b37e30d54bd52020ec34144fbc2a5cabc02656612",
+        strip_prefix = "hermetic_cc_toolchain-a9d87b21a5dddd691336c6c0004fa5dcfe5b9b48",
+        urls = ["https://github.com/uber/hermetic_cc_toolchain/archive/a9d87b21a5dddd691336c6c0004fa5dcfe5b9b48.tar.gz"],
     )

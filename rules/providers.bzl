@@ -29,3 +29,11 @@ ProtoCompilerInfo = provider(
         "version_file": "the file that contains the version infomation",
     },
 )
+
+ProtoPluginInfo = provider(
+    "info about a protopkg_plugin rule",
+    fields = {
+        "label": "the label of the protopkg_file rule",
+        "output_file": "the generated proto-encoded ProtoPackage file (type https://bazel.build/rules/lib/builtins/File)",
+    },
+)

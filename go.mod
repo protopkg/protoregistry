@@ -1,4 +1,4 @@
-module github.com/protopkg/apis
+module github.com/protopkg/protoregistry
 
 go 1.18
 

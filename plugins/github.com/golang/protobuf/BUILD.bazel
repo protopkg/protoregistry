@@ -1,0 +1,22 @@
+load("//rules:protopkg_plugin.bzl", "protopkg_plugin")
+load("@io_bazel_rules_docker//container:image.bzl", "container_image")
+load("@io_bazel_rules_docker//container:layer.bzl", "container_layer")
+
+protopkg_plugin(
+    name = "plugin",
+    image = ":image",
+)
+
+container_layer(
+    name = "layer",
+    files = [],
+)
+
+container_image(
+    name = name,
+    base = "@go_image_base//image",
+    entrypoint = [
+        "protoc-gen-go",
+    ],
+    layers = [":layer"],
+)

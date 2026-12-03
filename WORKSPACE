@@ -5,6 +5,26 @@ load("//:repositories.bzl", "repositories")
 repositories()
 
 # ----------------------------------------------------
+# @hermetic_cc_toolchain (zig)
+# ----------------------------------------------------
+
+load("@hermetic_cc_toolchain//toolchain:defs.bzl", zig_toolchains = "toolchains")
+
+# Plain zig_toolchains() will pick reasonable defaults. See
+# toolchain/defs.bzl:toolchains on how to change the Zig SDK version and
+# download URL.
+zig_toolchains()
+
+register_toolchains(
+    "@zig_sdk//toolchain:linux_amd64_gnu.2.28",
+    "@zig_sdk//toolchain:linux_arm64_gnu.2.28",
+    "@zig_sdk//toolchain:darwin_amd64",
+    "@zig_sdk//toolchain:darwin_arm64",
+    "@zig_sdk//toolchain:windows_amd64",
+    "@zig_sdk//toolchain:windows_arm64",
+)
+
+# ----------------------------------------------------
 # @rules_proto
 # ----------------------------------------------------
 
@@ -89,3 +109,18 @@ load("@io_bazel_rules_docker//repositories:repositories.bzl", container_reposito
 container_repositories()
 
 _go_image_repos()
+
+# ----------------------------------------------------
+# Core gRPC
+# ----------------------------------------------------
+
+load("@build_stack_rules_proto//deps:grpc_core_deps.bzl", "grpc_core_deps")
+
+grpc_core_deps()
+
+load(
+    "@com_github_grpc_grpc//bazel:grpc_deps.bzl",
+    "grpc_deps",
+)
+
+grpc_deps()
